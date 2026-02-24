@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://claude.ai/chat/676e2f62-dd8e-4bd1-9b17-c6e51e06675e
+HostUrl=https://claude.ai/api/organizations/f7c1c718-18fe-4f29-8545-d95f31cb50c8/conversations/676e2f62-dd8e-4bd1-9b17-c6e51e06675e/wiggle/download-file?path=%2Fmnt%2Fuser-data%2Foutputs%2Fdevops-cc-frontend.zip

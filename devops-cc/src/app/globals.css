@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-plus-jakarta: 'Plus Jakarta Sans', sans-serif;
+    --font-fira-code: 'Fira Code', monospace;
+
+    /* Brand */
+    --brand: #2563eb;
+    --brand-light: #eff6ff;
+    --brand-border: #bfdbfe;
+
+    /* Neutrals */
+    --bg:        #f8fafc;
+    --surface:   #ffffff;
+    --border:    #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    /* Text */
+    --text-primary:   #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary:  #94a3b8;
+
+    /* Status */
+    --green:     #16a34a;
+    --green-bg:  #f0fdf4;
+    --green-bd:  #bbf7d0;
+    --red:       #dc2626;
+    --red-bg:    #fef2f2;
+    --red-bd:    #fecaca;
+    --yellow:    #d97706;
+    --yellow-bg: #fffbeb;
+    --yellow-bd: #fde68a;
+    --blue:      #2563eb;
+    --blue-bg:   #eff6ff;
+    --blue-bd:   #bfdbfe;
+    --purple:    #7c3aed;
+    --purple-bg: #f5f3ff;
+    --purple-bd: #ddd6fe;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--text-primary); font-family: var(--font-plus-jakarta); }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+}
+
+@layer components {
+  /* ── Sidebar nav items ── */
+  .nav-link {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium
+           text-slate-600 transition-all duration-150 w-full text-left cursor-pointer;
+  }
+  .nav-link:hover { @apply bg-slate-100 text-slate-900; }
+  .nav-link.active { @apply bg-blue-50 text-blue-700 font-semibold; }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl shadow-card;
+  }
+  .card-header {
+    @apply px-5 py-4 border-b border-slate-100 flex items-center justify-between;
+  }
+  .card-title {
+    @apply text-sm font-semibold text-slate-900 tracking-tight;
+  }
+  .card-body { @apply p-5; }
+
+  /* ── Stat card ── */
+  .stat-card {
+    @apply bg-white border border-slate-200 rounded-xl p-5 shadow-card
+           hover:shadow-card-hover transition-shadow duration-200;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold
+           transition-all duration-150 cursor-pointer border focus:outline-none focus:ring-2 focus:ring-offset-1;
+  }
+  .btn-primary {
+    @apply btn bg-blue-600 text-white border-blue-600 hover:bg-blue-700
+           focus:ring-blue-500 shadow-brand hover:shadow-none;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-slate-700 border-slate-200 hover:bg-slate-50
+           hover:border-slate-300 focus:ring-slate-400;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white border-red-600 hover:bg-red-700 focus:ring-red-500;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 border-transparent hover:bg-slate-100 focus:ring-slate-400;
+  }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs rounded-md; }
+  .btn-lg { @apply px-5 py-2.5 text-base rounded-xl; }
+
+  /* ── Form inputs ── */
+  .form-input {
+    @apply w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm
+           text-slate-900 placeholder-slate-400 transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-400;
+  }
+  .form-label {
+    @apply block text-xs font-semibold text-slate-600 mb-1.5 tracking-wide uppercase;
+  }
+  .form-hint { @apply text-xs text-slate-400 mt-1.5; }
+  .form-error { @apply text-xs text-red-600 mt-1.5; }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold tracking-wide;
+  }
+  .badge-green  { @apply badge bg-green-50  text-green-700  ring-1 ring-green-200; }
+  .badge-red    { @apply badge bg-red-50    text-red-700    ring-1 ring-red-200; }
+  .badge-yellow { @apply badge bg-amber-50  text-amber-700  ring-1 ring-amber-200; }
+  .badge-blue   { @apply badge bg-blue-50   text-blue-700   ring-1 ring-blue-200; }
+  .badge-purple { @apply badge bg-purple-50 text-purple-700 ring-1 ring-purple-200; }
+  .badge-gray   { @apply badge bg-slate-100 text-slate-600  ring-1 ring-slate-200; }
+
+  /* ── Table ── */
+  .data-table { @apply w-full text-sm; }
+  .data-table thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider
+           border-b border-slate-100 bg-slate-50 first:rounded-tl-lg last:rounded-tr-lg;
+  }
+  .data-table tbody td { @apply px-4 py-3.5 border-b border-slate-50 text-slate-700; }
+  .data-table tbody tr:last-child td { @apply border-b-0; }
+  .data-table tbody tr:hover td { @apply bg-slate-50/60; }
+
+  /* ── Skeleton loader ── */
+  .skeleton {
+    @apply bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100
+           bg-[length:200%_100%] animate-shimmer rounded;
+  }
+
+  /* ── Page heading ── */
+  .page-title { @apply text-xl font-bold text-slate-900 tracking-tight; }
+  .page-sub   { @apply text-sm text-slate-500 mt-0.5; }
+
+  /* ── Section tabs ── */
+  .tab-bar { @apply flex gap-1 border-b border-slate-200 mb-6; }
+  .tab-item {
+    @apply px-4 py-2.5 text-sm font-medium text-slate-500 border-b-2 border-transparent
+           -mb-px cursor-pointer transition-colors duration-150 hover:text-slate-800;
+  }
+  .tab-item.active { @apply text-blue-600 border-blue-600; }
+
+  /* ── Metric bar ── */
+  .metric-bar-bg { @apply h-1.5 bg-slate-100 rounded-full overflow-hidden; }
+  .metric-bar-fill { @apply h-full rounded-full transition-all duration-700; }
+
+  /* ── AI chat ── */
+  .chat-bubble-ai   { @apply bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-slate-800 shadow-card max-w-[85%]; }
+  .chat-bubble-user { @apply bg-blue-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-[85%]; }
+
+  /* ── Empty state ── */
+  .empty-state { @apply flex flex-col items-center justify-center py-16 text-center; }
+}
